@@ -242,14 +242,14 @@ CalendarData.festivals = [
         start_date: "2026-04-01",
         end_date: null, // Un solo día (14 Aviv: atardecer 1 abril → atardecer 2 abril)
         start_at_sunset: true,
-        description_short: "Conmemoración de la liberación de la esclavitud - Los símbolos se toman la noche del 1 de abril; el 2 de abril es el día de Pascua hasta las 6 pm (14 de Aviv)",
-        description_long: "La Pascua es una de las festividades más importantes mandadas por יהוה para toda la humanidad. Conmemora la liberación de la esclavitud en Egipto mediante el sacrificio del cordero. En 2026, los símbolos de la Pascua se toman en la noche del 1 de abril (al comenzar el 14 de Aviv al atardecer), y el 2 de abril es el día de Pascua hasta las 6 pm (puesta del sol). Durante esta festividad se recuerda cómo la muerte 'pasó' sobre las casas que tenían la sangre del cordero en sus dinteles, prefigurando el sacrificio de YAHSHUAH HaMashiach. IMPORTANTE: No es un día de celebración alegre, sino de sacrificio solemne y recuerdo. La celebración alegre comienza al día siguiente con la Fiesta de Panes sin Levadura. Este mandamiento es para todos los hijos de יהוה, no solo para un pueblo específico.",
+        description_short: "Conmemoración de la liberación de la esclavitud - Los símbolos se toman al atardecer con que comienza el 14 de Aviv; el día de Pascua dura hasta la puesta del sol siguiente",
+        description_long: "La Pascua es una de las festividades más importantes mandadas por יהוה para toda la humanidad. Conmemora la liberación de la esclavitud en Egipto mediante el sacrificio del cordero. Los símbolos de la Pascua se toman al atardecer con que comienza el 14 de Aviv, y el día de Pascua dura hasta la siguiente puesta del sol. Durante esta festividad se recuerda cómo la muerte 'pasó' sobre las casas que tenían la sangre del cordero en sus dinteles, prefigurando el sacrificio de YAHSHUAH HaMashiach. IMPORTANTE: No es un día de celebración alegre, sino de sacrificio solemne y recuerdo. La celebración alegre comienza al día siguiente con la Fiesta de Panes sin Levadura. Este mandamiento es para todos los hijos de יהוה, no solo para un pueblo específico.",
         preparations: [
             "Preparar el cordero pascual",
-            "Retirar toda levadura de la casa antes del 1 de abril al atardecer",
+            "Retirar toda levadura de la casa antes del atardecer con que comienza el 15 de Aviv",
             "Preparar hierbas amargas",
             "Preparar pan sin levadura",
-            "Reunirse al atardecer del 1 de abril para la celebración"
+            "Reunirse al atardecer con que comienza el 14 de Aviv para tomar los símbolos"
         ],
         biblical_refs: "Éxodo 12:1-28, Levítico 23:5, Números 28:16, Deuteronomio 16:1-8",
         importance: "high",
@@ -263,11 +263,11 @@ CalendarData.festivals = [
         start_date: "2026-04-03",
         end_date: "2026-04-09",
         start_at_sunset: true,
-        description_short: "Festividad de siete días donde se come pan sin levadura (3 al 9 de abril) - Salida de la esclavitud del pecado (15-21 de Aviv)",
-        description_long: "La Fiesta de los Panes Sin Levadura es una festividad mandada por יהוה que comienza el día después de la Pascua y dura siete días (del 3 al 9 de abril en 2026). Durante este tiempo, todos los que observan este mandamiento no deben comer ni tener levadura en el hogar. Esta festividad simboliza la pureza y la eliminación del pecado (representado por la levadura) de nuestras vidas. Es una festividad alegre que celebra la liberación de la esclavitud - tanto física como espiritual. יהוה ordenó esto para toda Su creación como recordatorio perpetuo de Su poder liberador.",
+        description_short: "Festividad de siete días donde se come pan sin levadura - Salida de la esclavitud del pecado (15-21 de Aviv)",
+        description_long: "La Fiesta de los Panes Sin Levadura es una festividad mandada por יהוה que comienza el día después de la Pascua y dura siete días (del 15 al 21 de Aviv). Durante este tiempo, todos los que observan este mandamiento no deben comer ni tener levadura en el hogar. Esta festividad simboliza la pureza y la eliminación del pecado (representado por la levadura) de nuestras vidas. Es una festividad alegre que celebra la liberación de la esclavitud - tanto física como espiritual. יהוה ordenó esto para toda Su creación como recordatorio perpetuo de Su poder liberador.",
         preparations: [
             "Retirar toda levadura de la casa",
-            "Preparar pan sin levadura para 7 días (3-9 de abril)",
+            "Preparar pan sin levadura para 7 días (15-21 de Aviv)",
             "Planificar comidas sin productos fermentados"
         ],
         biblical_refs: "Éxodo 12:15-20, Levítico 23:6-8, Números 28:17-25",
@@ -282,12 +282,12 @@ CalendarData.festivals = [
         start_date: "2026-04-05",
         end_date: null,
         start_at_sunset: false,
-        description_short: "Ofrenda de las primicias de la cosecha - Día de la Resurrección, SIEMPRE en domingo (5 de abril 2026, dentro de la semana de Panes sin Levadura)",
-        description_long: "La Fiesta de los Primeros Frutos es un mandamiento de YAHWEH que se celebra el primer domingo durante la semana de los Panes sin Levadura. En 2026 cae el 5 de abril (domingo). Esta festividad marca el comienzo de la cosecha de cebada y simboliza la consagración de toda la cosecha a YAHWEH. Proféticamente representa la resurrección de YAHSHUAH HaMashiach, quien resucitó en domingo cumpliendo esta festividad. Este día marca el inicio del conteo del Omer - 50 días hasta Shavuot (Pentecostés). Este mandamiento es para todos los que siguen a יהוה.",
+        description_short: "Ofrenda de las primicias de la cosecha - Día de la Resurrección, SIEMPRE en domingo (dentro de la semana de Panes sin Levadura)",
+        description_long: "La Fiesta de los Primeros Frutos es un mandamiento de YAHWEH que se celebra el primer domingo durante la semana de los Panes sin Levadura. Esta festividad marca el comienzo de la cosecha de cebada y simboliza la consagración de toda la cosecha a YAHWEH. Proféticamente representa la resurrección de YAHSHUAH HaMashiach, quien resucitó en domingo cumpliendo esta festividad. Este día marca el inicio del conteo del Omer - 50 días hasta Shavuot (Pentecostés). Este mandamiento es para todos los que siguen a יהוה.",
         preparations: [
             "Preparar las primicias de la cosecha",
             "Llevar la ofrenda al templo",
-            "Comenzar el conteo del Omer (50 días hasta Shavuot, que cae el 24 de mayo)"
+            "Comenzar el conteo del Omer (50 días hasta Shavuot)"
         ],
         biblical_refs: "Levítico 23:9-14, 1 Corintios 15:20-23",
         importance: "high",
@@ -301,13 +301,13 @@ CalendarData.festivals = [
         start_date: "2026-05-24",
         end_date: null,
         start_at_sunset: true,
-        description_short: "Celebración de la entrega de la Instrucción de יהוה - Pentecostés, SIEMPRE en domingo (24 de mayo 2026, 50 días después de Primicias)",
-        description_long: "Shavuot, también conocido como la Fiesta de las Semanas o Pentecostés, es un mandamiento de YAHWEH que se celebra exactamente 50 días después de la Fiesta de los Primeros Frutos (contando Primicias como día 1). En 2026 cae el 24 de mayo (domingo), exactamente 49 días después del 5 de abril. Como Primicias siempre es domingo, Shavuot también SIEMPRE cae en domingo. Conmemora la entrega de la Instrucción (Torah) de YAHWEH en el Monte Sinaí para toda la humanidad, y marca el final de la cosecha de cebada y el comienzo de la cosecha de trigo. Proféticamente, esta festividad también marca el derramamiento del Espíritu de YAHWEH. Este mandamiento es para todos los hijos de יהוה en todas las generaciones.",
+        description_short: "Celebración de la entrega de la Instrucción de יהוה - Pentecostés, SIEMPRE en domingo (50 días después de Primicias)",
+        description_long: "Shavuot, también conocido como la Fiesta de las Semanas o Pentecostés, es un mandamiento de YAHWEH que se celebra exactamente 50 días después de la Fiesta de los Primeros Frutos (contando Primicias como día 1). Siempre cae 49 días después de Primicias. Como Primicias siempre es domingo, Shavuot también SIEMPRE cae en domingo. Conmemora la entrega de la Instrucción (Torah) de YAHWEH en el Monte Sinaí para toda la humanidad, y marca el final de la cosecha de cebada y el comienzo de la cosecha de trigo. Proféticamente, esta festividad también marca el derramamiento del Espíritu de YAHWEH. Este mandamiento es para todos los hijos de יהוה en todas las generaciones.",
         preparations: [
             "Decorar con flores y plantas",
             "Preparar alimentos a base de lácteos",
             "Estudiar la Torah durante toda la noche",
-            "Completar el conteo del Omer (49 días desde el 5 de abril)"
+            "Completar el conteo del Omer (día 50 contando Primicias como día 1)"
         ],
         biblical_refs: "Éxodo 34:22, Levítico 23:15-22, Deuteronomio 16:9-12, Hechos 2:1-4",
         importance: "high",
@@ -321,13 +321,13 @@ CalendarData.festivals = [
         start_date: "2026-09-12",
         end_date: null,
         start_at_sunset: true,
-        description_short: "Día de tocar el shofar - Llamado al arrepentimiento y preparación (12 de septiembre 2026, 1º del mes 7º - Tishri)",
-        description_long: "Yom Teruah es un mandamiento de יהוה que marca el inicio del séptimo mes (Tishri) del calendario de יהוה. En 2026 cae el 12 de septiembre. Es un día señalado por יהוה para el toque de trompetas (shofar), anunciando un tiempo de reflexión espiritual y preparación para los Días de Arrepentimiento que culminan con Yom Kippur. El sonido del shofar es un llamado de יהוה para que todos Sus hijos se preparen y examinen sus vidas. Aunque algunos lo conocen como 'Rosh Hashaná', su verdadero significado es 'Día de Trompetas'. Este mandamiento es para toda la humanidad que busca seguir a יהוה.",
+        description_short: "Día de tocar el shofar - Llamado al arrepentimiento y preparación (1º del mes 7º - Tishri)",
+        description_long: "Yom Teruah es un mandamiento de יהוה que marca el inicio del séptimo mes (Tishri) del calendario de יהוה. Es un día señalado por יהוה para el toque de trompetas (shofar), anunciando un tiempo de reflexión espiritual y preparación para los Días de Arrepentimiento que culminan con Yom Kippur. El sonido del shofar es un llamado de יהוה para que todos Sus hijos se preparen y examinen sus vidas. Aunque algunos lo conocen como 'Rosh Hashaná', su verdadero significado es 'Día de Trompetas'. Este mandamiento es para toda la humanidad que busca seguir a יהוה.",
         preparations: [
             "Preparar el shofar",
             "Realizar oraciones especiales",
             "Prepararse para un tiempo de reflexión",
-            "Prepararse para los 10 días de arrepentimiento (hasta el 21 de septiembre)"
+            "Prepararse para los 10 días de arrepentimiento (hasta el día 10 del mes 7º)"
         ],
         biblical_refs: "Levítico 23:23-25, Números 29:1-6",
         importance: "high",
@@ -341,11 +341,11 @@ CalendarData.festivals = [
         start_date: "2026-09-21",
         end_date: null,
         start_at_sunset: true,
-        description_short: "Día más solemne del año - Día de Expiación y Arrepentimiento (21 de septiembre 2026, 10º del mes 7º)",
-        description_long: "Yom Kippur es el día más solemne mandado por יהוה para toda la humanidad. En 2026 cae el 21 de septiembre, exactamente diez días después de Yom Teruah (12 de septiembre). Es un día de ayuno total, oración profunda y arrepentimiento. En el Tabernáculo, era el único día del año en que el Sumo Sacerdote podía entrar al Lugar Santísimo para ofrecer expiación por los pecados del pueblo, prefigurando el sacrificio de YAHSHUAH HaMashiach. Es un Sabbat sagrado con descanso absoluto obligatorio. יהוה ordenó este día para que todos Sus hijos se reconcilien con Él - no es exclusivo de un pueblo sino para todos los que le aman.",
+        description_short: "Día más solemne del año - Día de Expiación y Arrepentimiento (10º del mes 7º)",
+        description_long: "Yom Kippur es el día más solemne mandado por יהוה para toda la humanidad. Cae el día 10 del mes 7º, diez días después de Yom Teruah. Es un día de ayuno total, oración profunda y arrepentimiento. En el Tabernáculo, era el único día del año en que el Sumo Sacerdote podía entrar al Lugar Santísimo para ofrecer expiación por los pecados del pueblo, prefigurando el sacrificio de YAHSHUAH HaMashiach. Es un Sabbat sagrado con descanso absoluto obligatorio. יהוה ordenó este día para que todos Sus hijos se reconcilien con Él - no es exclusivo de un pueblo sino para todos los que le aman.",
         preparations: [
             "Prepararse para el ayuno total (sin comida ni agua)",
-            "Reconciliarse con los demás antes del 21 de septiembre al atardecer",
+            "Reconciliarse con los demás antes del atardecer con que comienza el día de Expiación",
             "Realizar oraciones de arrepentimiento",
             "Preparar ropa blanca"
         ],
@@ -361,8 +361,8 @@ CalendarData.festivals = [
         start_date: "2026-09-26",
         end_date: "2026-10-02",
         start_at_sunset: true,
-        description_short: "Fiesta de las Cabañas - Celebración de la protección y provisión de יהוה (26 sep al 2 oct 2026, 15-21 del mes 7º)",
-        description_long: "Sukkot es una festividad de siete días mandada por יהוה que comienza cinco días después de Yom Kippur (el día 15 del mes 7º). En 2026 va del 26 de septiembre al 2 de octubre. Conmemora cómo יהוה protegió y proveyó durante los 40 años en el desierto, cuando Su pueblo vivió en cabañas temporales (sukkot). Es un tiempo de regocijo y celebración por la protección y provisión divina - un recordatorio de que יהוה cuida de todos Sus hijos. IMPORTANTE: Debe ocurrir después del equinoccio otoñal (22 de septiembre) para que haya frutas de cosecha disponibles (dátiles, granadas, higos, vino, olivas). Este mandamiento es para todos los que siguen a יהוה, y proféticamente, en el milenio TODAS las naciones subirán a celebrar Sukkot.",
+        description_short: "Fiesta de las Cabañas - Celebración de la protección y provisión de יהוה (15-21 del mes 7º)",
+        description_long: "Sukkot es una festividad de siete días mandada por יהוה que comienza cinco días después de Yom Kippur (el día 15 del mes 7º). Conmemora cómo יהוה protegió y proveyó durante los 40 años en el desierto, cuando Su pueblo vivió en cabañas temporales (sukkot). Es un tiempo de regocijo y celebración por la protección y provisión divina - un recordatorio de que יהוה cuida de todos Sus hijos. IMPORTANTE: Debe ocurrir después del equinoccio otoñal para que haya frutas de cosecha disponibles (dátiles, granadas, higos, vino, olivas). Este mandamiento es para todos los que siguen a יהוה, y proféticamente, en el milenio TODAS las naciones subirán a celebrar Sukkot.",
         preparations: [
             "Construir una sukkah (cabaña temporal)",
             "Preparar las cuatro especies (lulav y etrog)",
@@ -381,8 +381,8 @@ CalendarData.festivals = [
         start_date: "2026-10-03",
         end_date: null,
         start_at_sunset: true,
-        description_short: "Último Gran Día - Octavo día solemne, culminación del ciclo anual (3 de octubre 2026, 22º del mes 7º)",
-        description_long: "El Último Gran Día, también conocido como Shemini Atzeret, es un día santo mandado por יהוה que sigue inmediatamente después de los siete días de Sukkot. En 2026 cae el 3 de octubre. Es considerado el 'octavo día' - un número que simboliza nuevos comienzos y eternidad. Aunque técnicamente es una celebración separada de Sukkot, representa la culminación y el clímax del ciclo anual completo de festividades de יהוה. Proféticamente, representa el juicio final y la culminación del plan de salvación para TODA la humanidad - el momento cuando יהוה será todo en todos. Este mandamiento es para todos los hijos de יהוה.",
+        description_short: "Último Gran Día - Octavo día solemne, culminación del ciclo anual (22º del mes 7º)",
+        description_long: "El Último Gran Día, también conocido como Shemini Atzeret, es un día santo mandado por יהוה que sigue inmediatamente después de los siete días de Sukkot. Es considerado el 'octavo día' - un número que simboliza nuevos comienzos y eternidad. Aunque técnicamente es una celebración separada de Sukkot, representa la culminación y el clímax del ciclo anual completo de festividades de יהוה. Proféticamente, representa el juicio final y la culminación del plan de salvación para TODA la humanidad - el momento cuando יהוה será todo en todos. Este mandamiento es para todos los hijos de יהוה.",
         preparations: [
             "Continuar en oración y reflexión",
             "Estudiar las Escrituras relacionadas",
@@ -949,14 +949,42 @@ CalendarData.translations = {
 // Funciones utilitarias
 CalendarData.utils = {
     // Convierte fecha ISO a objeto Date
+    // Las fechas 'YYYY-MM-DD' se interpretan como día LOCAL (no UTC), para que
+    // en América no se muestren con un día de atraso.
     parseDate: function(isoDate) {
+        if (typeof isoDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
+            const [y, m, d] = isoDate.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
         return new Date(isoDate);
+    },
+
+    // Fecha local -> 'YYYY-MM-DD'
+    toISO: function(date) {
+        if (typeof date === 'string') return date.slice(0, 10);
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    },
+
+    // ¿La fecha está entre start y end (ambos incluidos, por día)?
+    inRange: function(date, start, end) {
+        const iso = this.toISO(date);
+        return iso >= this.toISO(start) && iso <= this.toISO(end);
+    },
+
+    // Días de calendario entre dos fechas (b - a)
+    daysBetween: function(a, b) {
+        const [y1, m1, d1] = this.toISO(a).split('-').map(Number);
+        const [y2, m2, d2] = this.toISO(b).split('-').map(Number);
+        return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
     },
     
     // Formatea una fecha según el locale
     formatDate: function(date, locale = 'es') {
         if (typeof date === 'string') {
-            date = new Date(date);
+            date = CalendarData.utils.parseDate(date);
         }
         
         const options = { year: 'numeric', month: 'long', day: 'numeric' };
@@ -966,7 +994,7 @@ CalendarData.utils = {
     // Obtener nombre del día de la semana
     getDayName: function(date, locale = 'es') {
         if (typeof date === 'string') {
-            date = new Date(date);
+            date = CalendarData.utils.parseDate(date);
         }
         
         const options = { weekday: 'long' };
