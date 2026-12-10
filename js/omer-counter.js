@@ -74,16 +74,15 @@ OmerCounter.translations = {
  * @returns {Object}
  */
 OmerCounter.calculateOmerDay = function(firstfruitsDate, currentDate = null) {
-    const firstfruits = typeof firstfruitsDate === 'string' ? new Date(firstfruitsDate) : firstfruitsDate;
-    const today = currentDate ? (typeof currentDate === 'string' ? new Date(currentDate) : currentDate) : new Date();
+    const firstfruits = typeof firstfruitsDate === 'string' ? CalendarData.utils.parseDate(firstfruitsDate) : firstfruitsDate;
+    const today = currentDate ? (typeof currentDate === 'string' ? CalendarData.utils.parseDate(currentDate) : currentDate) : new Date();
 
     // Normalizar fechas a medianoche para comparación exacta
     firstfruits.setHours(0, 0, 0, 0);
     today.setHours(0, 0, 0, 0);
 
     // Calcular diferencia en días
-    const diffTime = today - firstfruits;
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    const diffDays = Math.round((today - firstfruits) / (1000 * 60 * 60 * 24));
 
     // El día del Omer (1-50)
     const omerDay = diffDays + 1; // Primicias es día 1
