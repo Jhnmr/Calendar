@@ -19,7 +19,7 @@ function loadCustomEventsList() {
     let tableHTML = '';
     
     if (events.length === 0) {
-        tableHTML = `<tr><td colspan="4" class="text-center text-muted">${translations.no_events }</td></tr>`;
+        tableHTML = `<tr><td colspan="4" class="text-center text-muted">${translations.no_events}</td></tr>`;
     } else {
         events.forEach(event => {
             // Formatear fecha
@@ -66,7 +66,7 @@ function loadCustomEventsList() {
     document.querySelectorAll('.delete-event-btn').forEach(btn => {
         btn.addEventListener('click', function() {
             const eventId = this.getAttribute('data-event-id');
-            if (confirm(translations.confirm_delete )) {
+            if (confirm(translations.confirm_delete)) {
                 deleteEvent(eventId);
                 
                 // Recargar la tabla
@@ -162,7 +162,7 @@ function addEvent(dateStr = null) {
     const translations = CalendarData.translations[currentLanguage];
     const eventModalTitle = document.getElementById('eventModalTitle');
     if (eventModalTitle) {
-        eventModalTitle.textContent = translations.add_event_modal_title ;
+        eventModalTitle.textContent = translations.add_event_modal_title;
     }
     
     // Ocultar botón de eliminar
@@ -209,14 +209,14 @@ function editEvent(eventId) {
     
     // Actualizar título del modal según el idioma
     const translations = CalendarData.translations[currentLanguage];
-    document.getElementById('eventModalTitle').textContent = translations.edit_event_modal_title ;
+    document.getElementById('eventModalTitle').textContent = translations.edit_event_modal_title;
     
     // Mostrar botón de eliminar
     document.getElementById('deleteEventBtn').classList.remove('d-none');
     
     // Configurar botón de eliminar
     document.getElementById('deleteEventBtn').onclick = function() {
-        if (confirm(translations.confirm_delete )) {
+        if (confirm(translations.confirm_delete)) {
             deleteEvent(eventId);
             
             // Cerrar modal
@@ -248,7 +248,7 @@ function saveNewEvent() {
     
     // Validar campos obligatorios
     if (!title || !date) {
-        alert(CalendarData.translations[currentLanguage].required_fields );
+        alert(CalendarData.translations[currentLanguage].required_fields);
         return;
     }
     
@@ -282,7 +282,7 @@ function saveNewEvent() {
     loadCalendar();
     
     // Mostrar mensaje de éxito
-    alert(CalendarData.translations[currentLanguage].event_added );
+    alert(CalendarData.translations[currentLanguage].event_added);
 }
 
 /**
@@ -299,7 +299,7 @@ function updateExistingEvent(eventId) {
     
     // Validar campos obligatorios
     if (!title || !date) {
-        alert(CalendarData.translations[currentLanguage].required_fields );
+        alert(CalendarData.translations[currentLanguage].required_fields);
         return;
     }
     
@@ -336,7 +336,7 @@ function updateExistingEvent(eventId) {
     }
     
     // Mostrar mensaje de éxito
-    alert(CalendarData.translations[currentLanguage].event_updated );
+    alert(CalendarData.translations[currentLanguage].event_updated);
 }
 
 /**
@@ -357,7 +357,7 @@ function deleteEvent(eventId) {
     loadCalendar();
     
     // Mostrar mensaje de éxito
-    alert(CalendarData.translations[currentLanguage].event_deleted );
+    alert(CalendarData.translations[currentLanguage].event_deleted);
 }
 
 /**
@@ -444,14 +444,14 @@ function showFestivalDetails(festivalId) {
     
     // Texto de duración según el idioma
     const durationText = duration === 1 ? 
-        (translations.day ) : 
-        (translations.days );
+        (translations.day) : 
+        (translations.days);
     
     // Actualizar el título del modal y el botón de cerrar
     document.getElementById('festivalModalTitle').textContent = festival.name;
     const festivalModalCloseBtn = document.querySelector('#festivalModal .modal-footer .btn-secondary');
     if (festivalModalCloseBtn) {
-        festivalModalCloseBtn.textContent = translations.close ;
+        festivalModalCloseBtn.textContent = translations.close;
     }
     
     // Preparar el contenido del modal
@@ -460,22 +460,22 @@ function showFestivalDetails(festivalId) {
             <div class="col-md-7">
                 <div class="card mb-3">
                     <div class="card-header bg-primary text-white">
-                        <h5 class="mb-0">${translations.date_info }</h5>
+                        <h5 class="mb-0">${translations.date_info}</h5>
                     </div>
                     <div class="card-body">
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item d-flex justify-content-between">
-                                <span>${translations.start_date }:</span>
-                                <strong>${startFormatted}${festival.start_at_sunset ? ` (${translations.at_sunset })` : ''}</strong>
+                                <span>${translations.start_date}:</span>
+                                <strong>${startFormatted}${festival.start_at_sunset ? ` (${translations.at_sunset})` : ''}</strong>
                             </li>
                             ${festival.end_date ? `
                             <li class="list-group-item d-flex justify-content-between">
-                                <span>${translations.end_date }:</span>
+                                <span>${translations.end_date}:</span>
                                 <strong>${endFormatted}</strong>
                             </li>
                             ` : ''}
                             <li class="list-group-item d-flex justify-content-between">
-                                <span>${translations.duration }:</span>
+                                <span>${translations.duration}:</span>
                                 <strong>${duration} ${durationText}</strong>
                             </li>
                         </ul>
@@ -484,22 +484,22 @@ function showFestivalDetails(festivalId) {
                 
                 <div class="card mb-3">
                     <div class="card-header bg-primary text-white">
-                        <h5 class="mb-0">${translations.festival_info }</h5>
+                        <h5 class="mb-0">${translations.festival_info}</h5>
                     </div>
                     <div class="card-body">
-                        <h6>${translations.hebrew_name }:</h6>
+                        <h6>${translations.hebrew_name}:</h6>
                         <p class="hebrew-text mb-3">${festival.hebrew_name}</p>
                         
-                        <h6>${translations.type }:</h6>
-                        <p class="mb-3">${translations.biblical_festival }</p>
+                        <h6>${translations.type}:</h6>
+                        <p class="mb-3">${translations.biblical_festival}</p>
                         
-                        <h6>${translations.description }:</h6>
+                        <h6>${translations.description}:</h6>
                         <p class="mb-3">${festival.description_short}</p>
                         
-                        <h6>${translations.detailed_description }:</h6>
+                        <h6>${translations.detailed_description}:</h6>
                         <p class="mb-3">${festival.description_long}</p>
                         
-                        <h6>${translations.biblical_references }:</h6>
+                        <h6>${translations.biblical_references}:</h6>
                         <p class="mb-3">${festival.biblical_refs}</p>
                     </div>
                 </div>
@@ -509,21 +509,21 @@ function showFestivalDetails(festivalId) {
                 <div class="card mb-3">
                     <img src="${festival.image_url}" class="card-img-top festival-image" alt="${festival.name}">
                     <div class="card-body">
-                        <h5 class="card-title">${translations.about_this_festival }</h5>
-                        <p class="card-text">${translations.biblical_festival_info }</p>
+                        <h5 class="card-title">${translations.about_this_festival}</h5>
+                        <p class="card-text">${translations.biblical_festival_info}</p>
                     </div>
                 </div>
                 
                 <div class="card">
                     <div class="card-header bg-primary text-white">
-                        <h5 class="mb-0">${translations.preparation_steps }</h5>
+                        <h5 class="mb-0">${translations.preparation_steps}</h5>
                     </div>
                     <div class="card-body">
                         ${festival.preparations ? `
                         <ol class="mb-0">
                             ${festival.preparations.map(step => `<li>${step}</li>`).join('')}
                         </ol>
-                        ` : `<p class="text-muted mb-0">${translations.no_preparation_steps }</p>`}
+                        ` : `<p class="text-muted mb-0">${translations.no_preparation_steps}</p>`}
                     </div>
                 </div>
             </div>
@@ -631,13 +631,13 @@ function loadFestivalsList() {
         let importanceBadge = '';
         switch (festival.importance) {
             case 'high':
-                importanceBadge = `<span class="badge bg-danger">${translations.high_importance }</span>`;
+                importanceBadge = `<span class="badge bg-danger">${translations.high_importance}</span>`;
                 break;
             case 'medium':
-                importanceBadge = `<span class="badge bg-warning text-dark">${translations.medium_importance }</span>`;
+                importanceBadge = `<span class="badge bg-warning text-dark">${translations.medium_importance}</span>`;
                 break;
             default:
-                importanceBadge = `<span class="badge bg-info">${translations.low_importance }</span>`;
+                importanceBadge = `<span class="badge bg-info">${translations.low_importance}</span>`;
         }
         
         // Crear tarjeta de festividad
@@ -656,7 +656,7 @@ function loadFestivalsList() {
                         <div class="d-flex justify-content-between align-items-center">
                             ${importanceBadge}
                             <button class="btn btn-primary festival-details-btn" data-festival-id="${festival.id}">
-                                ${translations.view_details }
+                                ${translations.view_details}
                             </button>
                         </div>
                     </div>
@@ -988,7 +988,7 @@ function setupExportEvents() {
                 const importModal = bootstrap.Modal.getInstance(document.getElementById('importModal'));
                 importModal.hide();
             } else {
-                alert(CalendarData.translations[currentLanguage].no_file_selected );
+                alert(CalendarData.translations[currentLanguage].no_file_selected);
             }
         });
     }
@@ -1046,14 +1046,14 @@ function updateAllTranslations() {
     const navFestivals = document.getElementById('navFestivals');
     const navAbout = document.getElementById('navAbout');
 
-    if (navCalendar) navCalendar.innerHTML = `<i class="fas fa-calendar-days me-1"></i> ${translations.calendar }`;
-    if (navFestivals) navFestivals.innerHTML = `<i class="fas fa-menorah me-1"></i> ${translations.festivals }`;
-    if (navAbout) navAbout.innerHTML = `<i class="fas fa-info-circle me-1"></i> ${translations.about }`;
+    if (navCalendar) navCalendar.innerHTML = `<i class="fas fa-calendar-days me-1"></i> ${translations.calendar}`;
+    if (navFestivals) navFestivals.innerHTML = `<i class="fas fa-menorah me-1"></i> ${translations.festivals}`;
+    if (navAbout) navAbout.innerHTML = `<i class="fas fa-info-circle me-1"></i> ${translations.about}`;
 
     // Actualizar título del calendario (respetando los spans para responsive)
     const calendarTitle = document.getElementById('calendarTitle');
     if (calendarTitle) {
-        const titleText = translations.calendar ;
+        const titleText = translations.calendar;
         calendarTitle.innerHTML = `<i class="fas fa-calendar-alt me-2"></i> <span class="d-none d-sm-inline">${titleText}</span><span class="d-sm-none">${titleText.split(' ')[0]}</span>`;
     }
 
@@ -1064,32 +1064,32 @@ function updateAllTranslations() {
     const exportBtn = document.getElementById('exportBtn');
     const printBtn = document.getElementById('printBtn');
 
-    if (todayBtn) todayBtn.innerHTML = `<i class="fas fa-calendar-day"></i> ${translations.today }`;
-    if (prevMonthBtn) prevMonthBtn.innerHTML = `<i class="fas fa-chevron-left"></i> ${translations.previous }`;
-    if (nextMonthBtn) nextMonthBtn.innerHTML = `${translations.next } <i class="fas fa-chevron-right"></i>`;
-    if (exportBtn) exportBtn.innerHTML = `<i class="fas fa-download"></i> ${translations.export } PDF`;
-    if (printBtn) printBtn.innerHTML = `<i class="fas fa-print"></i> ${translations.print }`;
+    if (todayBtn) todayBtn.innerHTML = `<i class="fas fa-calendar-day"></i> ${translations.today}`;
+    if (prevMonthBtn) prevMonthBtn.innerHTML = `<i class="fas fa-chevron-left"></i> ${translations.previous}`;
+    if (nextMonthBtn) nextMonthBtn.innerHTML = `${translations.next} <i class="fas fa-chevron-right"></i>`;
+    if (exportBtn) exportBtn.innerHTML = `<i class="fas fa-download"></i> ${translations.export} PDF`;
+    if (printBtn) printBtn.innerHTML = `<i class="fas fa-print"></i> ${translations.print}`;
 
     // Actualizar títulos de secciones
     const monthInfoTitle = document.querySelector('#monthInfo')?.closest('.card')?.querySelector('.card-header h5');
-    if (monthInfoTitle) monthInfoTitle.innerHTML = `<i class="fas fa-info-circle me-2"></i>${translations.month_info }`;
+    if (monthInfoTitle) monthInfoTitle.innerHTML = `<i class="fas fa-info-circle me-2"></i>${translations.month_info}`;
 
     const moonPhaseTitle = document.querySelector('#currentMoonPhase')?.closest('.card')?.querySelector('.card-header h5');
-    if (moonPhaseTitle) moonPhaseTitle.innerHTML = `<i class="fas fa-moon me-2"></i>${translations.month_phase_title }`;
+    if (moonPhaseTitle) moonPhaseTitle.innerHTML = `<i class="fas fa-moon me-2"></i>${translations.month_phase_title}`;
 
     const festivalsThisMonthTitle = document.querySelector('#festivalsList')?.closest('.card')?.querySelector('.card-header h5');
-    if (festivalsThisMonthTitle) festivalsThisMonthTitle.innerHTML = `<i class="fas fa-menorah me-2"></i>${translations.festivals_this_month }`;
+    if (festivalsThisMonthTitle) festivalsThisMonthTitle.innerHTML = `<i class="fas fa-menorah me-2"></i>${translations.festivals_this_month}`;
 
     // Actualizar título de escritura del mes
     const scriptureTitle = document.getElementById('scriptureTitle');
-    if (scriptureTitle) scriptureTitle.textContent = translations.scripture_of_month ;
+    if (scriptureTitle) scriptureTitle.textContent = translations.scripture_of_month;
 
     // Actualizar leyenda del calendario
     updateCalendarLegend();
 
     // Actualizar vista de festividades
     const festivalsViewTitle = document.querySelector('#festivalsView h1');
-    if (festivalsViewTitle) festivalsViewTitle.innerHTML = `<i class="fas fa-menorah me-2"></i>${translations.festivals }`;
+    if (festivalsViewTitle) festivalsViewTitle.innerHTML = `<i class="fas fa-menorah me-2"></i>${translations.festivals}`;
 
     // Actualizar vista Acerca de
     updateAboutViewTranslations();
@@ -1107,13 +1107,13 @@ function updateAllTranslations() {
     // Actualizar botón cerrar del modal de festividades
     const festivalModalCloseBtn = document.querySelector('#festivalModal .modal-footer .btn-secondary');
     if (festivalModalCloseBtn) {
-        festivalModalCloseBtn.textContent = translations.close ;
+        festivalModalCloseBtn.textContent = translations.close;
     }
 
     // Actualizar título del modal de festividades
     const festivalModalTitle = document.getElementById('festivalModalTitle');
     if (festivalModalTitle && festivalModalTitle.textContent === 'Detalles de Festividad') {
-        festivalModalTitle.textContent = translations.festival_details ;
+        festivalModalTitle.textContent = translations.festival_details;
     }
 }
 
@@ -1125,7 +1125,7 @@ function updateCalendarLegend() {
     const legendCard = document.getElementById('calendarLegendTitle') ||
                        document.querySelector('[data-legend-title]');
     if (legendCard) {
-        legendCard.textContent = translations.legend ;
+        legendCard.textContent = translations.legend;
     }
 
     // Actualizar los textos de la leyenda por data-attributes
@@ -1146,7 +1146,7 @@ function updateAboutViewTranslations() {
 
     // Actualizar título principal
     const aboutTitle = document.querySelector('#aboutView h1');
-    if (aboutTitle) aboutTitle.innerHTML = `<i class="fas fa-info-circle me-2"></i>${translations.about_title }`;
+    if (aboutTitle) aboutTitle.innerHTML = `<i class="fas fa-info-circle me-2"></i>${translations.about_title}`;
 
     // Actualizar secciones de texto
     const aboutView = document.getElementById('aboutView');
@@ -1155,34 +1155,34 @@ function updateAboutViewTranslations() {
         const paragraphs = aboutView.querySelectorAll('p');
 
         if (headers.length >= 4 && paragraphs.length >= 5) {
-            headers[0].textContent = translations.about_what_is ;
+            headers[0].textContent = translations.about_what_is;
             paragraphs[0].textContent = translations.about_what_is_text || '';
 
-            headers[1].textContent = translations.about_months ;
+            headers[1].textContent = translations.about_months;
             paragraphs[1].textContent = translations.about_months_text || '';
 
-            headers[2].textContent = translations.about_festivals_title ;
+            headers[2].textContent = translations.about_festivals_title;
             paragraphs[2].textContent = translations.about_festivals_text || '';
 
-            headers[3].textContent = translations.about_app ;
+            headers[3].textContent = translations.about_app;
             paragraphs[3].textContent = translations.about_app_text || '';
         }
 
         // Actualizar tarjeta de año actual
         const yearCardHeader = aboutView.querySelector('.card-header h5');
-        if (yearCardHeader) yearCardHeader.textContent = translations.current_year ;
+        if (yearCardHeader) yearCardHeader.textContent = translations.current_year;
 
         const yearLabels = aboutView.querySelectorAll('.card-body strong');
         if (yearLabels.length >= 4) {
-            yearLabels[0].textContent = translations.year ;
-            yearLabels[1].textContent = translations.year_start ;
-            yearLabels[2].textContent = translations.year_end ;
-            yearLabels[3].textContent = translations.total_months ;
+            yearLabels[0].textContent = translations.year;
+            yearLabels[1].textContent = translations.year_start;
+            yearLabels[2].textContent = translations.year_end;
+            yearLabels[3].textContent = translations.total_months;
         }
 
         // Actualizar título de las 12 tribus
         const tribesCardHeader = aboutView.querySelectorAll('.card-header h5')[1];
-        if (tribesCardHeader) tribesCardHeader.textContent = translations.twelve_tribes_title ;
+        if (tribesCardHeader) tribesCardHeader.textContent = translations.twelve_tribes_title;
     }
 }
 
@@ -1272,7 +1272,7 @@ function updateCurrentDateDisplay() {
         const formattedDate = today.toLocaleDateString(locale, dateOptions);
         
         // Obtener texto según el idioma
-        const currentDatePrefix = CalendarData.translations[currentLanguage].current_date ;
+        const currentDatePrefix = CalendarData.translations[currentLanguage].current_date;
         
         // Actualizar el texto
         currentDateText.innerHTML = `<i class="fas fa-calendar-day me-2"></i><strong>${currentDatePrefix}:</strong> ${formattedDate}`;
@@ -1315,7 +1315,7 @@ function loadCalendar() {
 const translations = CalendarData.translations[currentLanguage] || CalendarData.translations.es;
 const calendarTitle = document.getElementById('calendarTitle');
 if (calendarTitle) {
-    const titleText = translations.calendar ;
+    const titleText = translations.calendar;
     calendarTitle.innerHTML = `<i class="fas fa-calendar-alt me-2"></i> <span class="d-none d-sm-inline">${titleText}</span><span class="d-sm-none">${titleText.split(' ')[0]}</span>`;
 }
     
@@ -1442,7 +1442,7 @@ if (calendarTitle) {
                 if (isNewMoon) {
                     calendarGridHTML += `
                         <div class="new-moon-indicator">
-                            <i class="fas fa-moon"></i> ${translations.new_moon }
+                            <i class="fas fa-moon"></i> ${translations.new_moon}
                         </div>
                     `;
                 }
@@ -1545,31 +1545,31 @@ function updateMonthInfo(month) {
     const monthInfoHTML = `
         <ul class="list-group list-group-flush">
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span><i class="fas fa-font me-2"></i>${translations.hebrew_name }:</span>
+                <span><i class="fas fa-font me-2"></i>${translations.hebrew_name}:</span>
                 <span class="hebrew-text">${month.hebrew_name}</span>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span><i class="fas fa-users me-2"></i>${translations.tribe }:</span>
+                <span><i class="fas fa-users me-2"></i>${translations.tribe}:</span>
                 <span>${month.tribe_name} (<span class="hebrew-text">${month.tribe_hebrew_name}</span>)</span>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span><i class="fas fa-calendar-day me-2"></i>${translations.day_count }:</span>
+                <span><i class="fas fa-calendar-day me-2"></i>${translations.day_count}:</span>
                 <span>${month.days_count}</span>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span><i class="fas fa-play me-2"></i>${translations.start_day }:</span>
+                <span><i class="fas fa-play me-2"></i>${translations.start_day}:</span>
                 <span>${startDayName}</span>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span><i class="fas fa-moon me-2"></i>${translations.new_moon }:</span>
+                <span><i class="fas fa-moon me-2"></i>${translations.new_moon}:</span>
                 <span>${newMoonFormatted}</span>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span><i class="fas fa-clock me-2"></i>${translations.jerusalem_time }:</span>
+                <span><i class="fas fa-clock me-2"></i>${translations.jerusalem_time}:</span>
                 <span>${newMoonTime}</span>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span><i class="fas fa-map-marker-alt me-2"></i>${translations.featured_location }:</span>
+                <span><i class="fas fa-map-marker-alt me-2"></i>${translations.featured_location}:</span>
                 <span>${month.featured_location}</span>
             </li>
         </ul>
@@ -1618,7 +1618,7 @@ function updateFestivalsList(month) {
     
     // Generar HTML para la lista de festividades
     if (monthFestivals.length === 0) {
-        festivalsListContainer.innerHTML = `<p class="text-muted mb-0">${translations.no_festivals }</p>`;
+        festivalsListContainer.innerHTML = `<p class="text-muted mb-0">${translations.no_festivals}</p>`;
         return;
     }
     
@@ -1661,7 +1661,7 @@ function updateFestivalsList(month) {
                         </div>
                     </div>
                     <button class="btn btn-sm btn-outline-primary festival-details-btn" data-festival-id="${festival.id}">
-                        ${translations.view_details }
+                        ${translations.view_details}
                     </button>
                 </div>
             </li>
