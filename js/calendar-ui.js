@@ -13,7 +13,7 @@ function loadCustomEventsList() {
     const events = loadCustomEvents();
     
     // Ordenar eventos por fecha
-    events.sort((a, b) => new Date(a.date) - new Date(b.date));
+    events.sort((a, b) => CalendarData.utils.parseDate(a.date) - CalendarData.utils.parseDate(b.date));
     
     // Generar filas de la tabla
     let tableHTML = '';
@@ -23,7 +23,7 @@ function loadCustomEventsList() {
     } else {
         events.forEach(event => {
             // Formatear fecha
-            const eventDate = new Date(event.date);
+            const eventDate = CalendarData.utils.parseDate(event.date);
             const dateFormatted = eventDate.toLocaleDateString(
                 currentLanguage === 'en' ? 'en-US' : (currentLanguage === 'tl' ? 'fil-PH' : 'es-ES'),
                 { year: 'numeric', month: 'long', day: 'numeric' }
@@ -90,8 +90,8 @@ function loadAboutInfo() {
         aboutYearName.textContent = CalendarData.year.name;
         
         // Formatear fechas según el idioma
-        const startDate = new Date(CalendarData.year.start_date);
-        const endDate = new Date(CalendarData.year.end_date);
+        const startDate = CalendarData.utils.parseDate(CalendarData.year.start_date);
+        const endDate = CalendarData.utils.parseDate(CalendarData.year.end_date);
         
         aboutYearStart.textContent = startDate.toLocaleDateString(
             currentLanguage === 'en' ? 'en-US' : (currentLanguage === 'tl' ? 'fil-PH' : 'es-ES'),
@@ -153,7 +153,7 @@ function addEvent(dateStr = null) {
         } else {
             // Usar fecha actual si no se proporciona
             const today = new Date();
-            const formattedDate = today.toISOString().split('T')[0];
+            const formattedDate = CalendarData.utils.toISO(today);
             eventDateInput.value = formattedDate;
         }
     }
@@ -439,7 +439,7 @@ function showFestivalDetails(festivalId) {
     
     // Determinar duración
     const duration = festival.end_date ? 
-        Math.ceil((new Date(festival.end_date) - new Date(festival.start_date)) / (1000 * 60 * 60 * 24)) + 1 : 
+        CalendarData.utils.daysBetween(festival.start_date, festival.end_date) + 1 : 
         1;
     
     // Texto de duración según el idioma
@@ -713,8 +713,8 @@ function getCustomEventsForDate(dateStr) {
         
         // Verificar eventos anuales
         if (event.repeatYearly) {
-            const eventDate = new Date(event.date);
-            const targetDate = new Date(dateStr);
+            const eventDate = CalendarData.utils.parseDate(event.date);
+            const targetDate = CalendarData.utils.parseDate(dateStr);
             
             // Comparar mes y día (ignorando el año)
             return eventDate.getMonth() === targetDate.getMonth() && eventDate.getDate() === targetDate.getDate();
@@ -732,15 +732,15 @@ function getCustomEventsForDate(dateStr) {
  */
 function getCustomEventsForMonth(startDateStr, endDateStr) {
     // Obtener fechas como objetos Date
-    const startDate = new Date(startDateStr);
-    const endDate = new Date(endDateStr);
+    const startDate = CalendarData.utils.parseDate(startDateStr);
+    const endDate = CalendarData.utils.parseDate(endDateStr);
     
     // Obtener todos los eventos
     const events = loadCustomEvents();
     
     // Filtrar eventos para el rango de fechas
     return events.filter(event => {
-        const eventDate = new Date(event.date);
+        const eventDate = CalendarData.utils.parseDate(event.date);
         
         // Eventos con fecha dentro del rango
         if (eventDate >= startDate && eventDate <= endDate) {
@@ -1202,10 +1202,10 @@ function setupTodayButton() {
             let targetMonthId = null;
             
             for (const month of CalendarData.months) {
-                const startDate = new Date(month.start_date);
-                const endDate = new Date(month.end_date);
+                const startDate = CalendarData.utils.parseDate(month.start_date);
+                const endDate = CalendarData.utils.parseDate(month.end_date);
                 
-                if (today >= startDate && today <= endDate) {
+                if (CalendarData.utils.inRange(today, startDate, endDate)) {
                     targetMonthId = month.id;
                     break;
                 }
@@ -1284,13 +1284,12 @@ function updateCurrentDateDisplay() {
         // Encontrar la fecha hebrea correspondiente
         let hebrewDate = '';
         for (const month of CalendarData.months) {
-            const startDate = new Date(month.start_date);
-            const endDate = new Date(month.end_date);
+            const startDate = CalendarData.utils.parseDate(month.start_date);
+            const endDate = CalendarData.utils.parseDate(month.end_date);
             
-            if (today >= startDate && today <= endDate) {
+            if (CalendarData.utils.inRange(today, startDate, endDate)) {
                 // Calcular el día del mes hebreo
-                const diffTime = Math.abs(today - startDate);
-                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                const diffDays = CalendarData.utils.daysBetween(startDate, today);
                 
                 // El día hebreo + 1 (porque los meses hebreos empiezan en 1)
                 const hebrewDay = diffDays + 1;
@@ -1328,8 +1327,8 @@ if (calendarTitle) {
     if (!calendarContainer) return;
     
     // Obtener información del mes
-    const startDate = new Date(currentMonth.start_date);
-    const endDate = new Date(currentMonth.end_date);
+    const startDate = CalendarData.utils.parseDate(currentMonth.start_date);
+    const endDate = CalendarData.utils.parseDate(currentMonth.end_date);
     const daysInMonth = currentMonth.days_count;
     const startWeekday = currentMonth.start_weekday;
     
@@ -1378,7 +1377,7 @@ if (calendarTitle) {
                 currentDate.setDate(startDate.getDate() + dayCounter - 1);
                 
                 // Formato de fecha ISO para comparaciones
-                const currentDateISO = currentDate.toISOString().split('T')[0];
+                const currentDateISO = CalendarData.utils.toISO(currentDate);
                 
                 // Verificar si es el día actual
                 const isCurrentDay = currentDate.getDate() === today.getDate() && 
@@ -1393,14 +1392,14 @@ if (calendarTitle) {
                 
                 // Buscar festividades para este día
                 const festivals = CalendarData.festivals.filter(festival => {
-                    const festivalStartDate = new Date(festival.start_date);
-                    const festivalStartISO = festivalStartDate.toISOString().split('T')[0];
+                    const festivalStartDate = CalendarData.utils.parseDate(festival.start_date);
+                    const festivalStartISO = CalendarData.utils.toISO(festivalStartDate);
                     
                     if (!festival.end_date) {
                         return festivalStartISO === currentDateISO;
                     } else {
-                        const festivalEndDate = new Date(festival.end_date);
-                        const festivalEndISO = festivalEndDate.toISOString().split('T')[0];
+                        const festivalEndDate = CalendarData.utils.parseDate(festival.end_date);
+                        const festivalEndISO = CalendarData.utils.toISO(festivalEndDate);
                         return currentDateISO >= festivalStartISO && currentDateISO <= festivalEndISO;
                     }
                 });
@@ -1453,8 +1452,8 @@ if (calendarTitle) {
                 
                 // Mostrar festividades
                 festivals.forEach(festival => {
-                    const festivalStartDate = new Date(festival.start_date);
-                    const isFirstDay = festivalStartDate.toISOString().split('T')[0] === currentDateISO;
+                    const festivalStartDate = CalendarData.utils.parseDate(festival.start_date);
+                    const isFirstDay = CalendarData.utils.toISO(festivalStartDate) === currentDateISO;
                     
                     calendarGridHTML += `
                         <div class="festival-indicator" data-festival-id="${festival.id}">
@@ -1602,17 +1601,17 @@ function updateFestivalsList(month) {
     const translations = CalendarData.translations[currentLanguage];
     
     // Obtener las fechas de inicio y fin del mes
-    const startDate = new Date(month.start_date);
-    const endDate = new Date(month.end_date);
+    const startDate = CalendarData.utils.parseDate(month.start_date);
+    const endDate = CalendarData.utils.parseDate(month.end_date);
     
     // Filtrar festividades dentro del mes
     const monthFestivals = CalendarData.festivals.filter(festival => {
-        const festivalStartDate = new Date(festival.start_date);
+        const festivalStartDate = CalendarData.utils.parseDate(festival.start_date);
         
         if (!festival.end_date) {
             return festivalStartDate >= startDate && festivalStartDate <= endDate;
         } else {
-            const festivalEndDate = new Date(festival.end_date);
+            const festivalEndDate = CalendarData.utils.parseDate(festival.end_date);
             return (festivalStartDate >= startDate && festivalStartDate <= endDate) ||
                    (festivalEndDate >= startDate && festivalEndDate <= endDate) ||
                    (festivalStartDate <= startDate && festivalEndDate >= endDate);
@@ -1689,10 +1688,10 @@ function updateCustomEventsList(month) {
     const translations = CalendarData.translations[currentLanguage];
     
     // Obtener fechas de inicio y fin del mes
-    const startDate = new Date(month.start_date);
-    const endDate = new Date(month.end_date);
-    const startISO = startDate.toISOString().split('T')[0];
-    const endISO = endDate.toISOString().split('T')[0];
+    const startDate = CalendarData.utils.parseDate(month.start_date);
+    const endDate = CalendarData.utils.parseDate(month.end_date);
+    const startISO = CalendarData.utils.toISO(startDate);
+    const endISO = CalendarData.utils.toISO(endDate);
     
     // Obtener eventos personalizados para el mes
     const monthEvents = getCustomEventsForMonth(startISO, endISO);
@@ -1707,7 +1706,7 @@ function updateCustomEventsList(month) {
     
     monthEvents.forEach(event => {
         // Formatear fecha
-        const eventDate = new Date(event.date);
+        const eventDate = CalendarData.utils.parseDate(event.date);
         const dateFormatted = eventDate.toLocaleDateString(
             currentLanguage === 'en' ? 'en-US' : (currentLanguage === 'tl' ? 'fil-PH' : 'es-ES'),
             { year: 'numeric', month: 'long', day: 'numeric' }
