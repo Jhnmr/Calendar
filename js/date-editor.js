@@ -344,88 +344,87 @@
     }
 
     /**
-     * Toma el texto de calendar-data.js y reemplaza solo las fechas (y los campos
-     * derivados de los meses) por los valores actuales de CalendarData.
+     * Toma el texto de calendar-data.js y reemplaza SOLO las fechas corregidas
+     * (y los campos derivados de esos meses). Lo demás queda igual, aunque la
+     * página muestre fechas calculadas para otra ubicación o año.
+     * Devuelve { text, skipped } donde skipped son ids que no existen en el archivo
+     * (por ejemplo un mes 13 calculado que no está en los datos base).
      */
-    function buildUpdatedDataFile(source) {
-        function replaceInSection(text, sectionStart, sectionEnd, items, fields) {
+    function buildUpdatedDataFile(source, overrides) {
+        const skipped = [];
+        function literalOf(v) {
+            return v === null || v === undefined ? 'null' : typeof v === 'number' ? String(v) : JSON.stringify(v);
+        }
+        function replaceInSection(text, sectionStart, sectionEnd, entries, kind) {
             const s = text.indexOf(sectionStart);
             const e = text.indexOf(sectionEnd, s);
             if (s < 0 || e < 0) throw new Error('No se encontró la sección ' + sectionStart);
             let section = text.slice(s, e);
-            items.forEach(item => {
-                const idRe = new RegExp(`\\n\\s*id:\\s*${item.id},`);
-                const m = idRe.exec(section);
-                if (!m) throw new Error(`No se encontró id ${item.id} en ${sectionStart}`);
+            entries.forEach(([id, values]) => {
+                const m = new RegExp(`\\n\\s*id:\\s*${Number(id)},`).exec(section);
+                if (!m) { skipped.push(`${kind} ${id}`); return; }
                 const objStart = m.index;
                 const next = section.slice(objStart + m[0].length).search(/\n\s*id:\s*\d+,/);
                 const objEnd = next < 0 ? section.length : objStart + m[0].length + next;
                 let obj = section.slice(objStart, objEnd);
-                fields.forEach(field => {
-                    const v = item[field];
-                    const literal = v === null || v === undefined ? 'null' : typeof v === 'number' ? String(v) : JSON.stringify(v);
+                Object.keys(values).forEach(field => {
                     const re = new RegExp(`(\\n\\s*${field}:\\s*)("[^"\\n]*"|null|-?\\d+)`);
-                    if (re.test(obj)) obj = obj.replace(re, (all, pre) => pre + literal);
+                    obj = obj.replace(re, (all, pre) => pre + literalOf(values[field]));
                 });
                 section = section.slice(0, objStart) + obj + section.slice(objEnd);
             });
             return text.slice(0, s) + section + text.slice(e);
         }
 
-        let out = source;
-        // Año (start_date / end_date)
-        out = out.replace(/(CalendarData\.year = \{[\s\S]*?start_date:\s*)"[^"]*"/, (a, p) => p + JSON.stringify(CalendarData.year.start_date));
-        out = out.replace(/(CalendarData\.year = \{[\s\S]*?end_date:\s*)"[^"]*"/, (a, p) => p + JSON.stringify(CalendarData.year.end_date));
-        out = replaceInSection(out, 'CalendarData.months = [', 'CalendarData.festivals = [', CalendarData.months,
-            ['start_date', 'end_date', 'days_count', 'start_weekday', 'new_moon_date']);
-        out = replaceInSection(out, 'CalendarData.festivals = [', 'CalendarData.astronomical_events = [', CalendarData.festivals,
-            ['start_date', 'end_date']);
-        // Mantener correcto el comentario del día de la semana en los meses
-        out = out.replace(/(start_weekday:\s*(\d),?\s*\/\/\s*)\d=\S+/g, (a, pre, d) => `${pre}${d}=${WEEKDAYS[Number(d)]}`);
-        return out;
-    }
+        const monthEntries = Object.keys(overrides.months).map(id => {
+            const v = { start_date: overrides.months[id].start_date, end_date: overrides.months[id].end_date };
+            deriveMonthFields(v);
+            return [id, v];
+        });
+        const festivalEntries = Object.keys(overrides.festivals).map(id => [id, {
+            start_date: overrides.festivals[id].start_date,
+            end_date: overrides.festivals[id].end_date
+        }]);
 
-    function restoreOriginalDates() {
-        CalendarData.year.start_date = original.year.start_date;
-        CalendarData.year.end_date = original.year.end_date;
-        CalendarData.months.forEach(m => {
-            const o = original.months.find(x => x.id === m.id);
-            Object.assign(m, o);
-        });
-        CalendarData.festivals.forEach(f => {
-            const o = original.festivals.find(x => x.id === f.id);
-            f.start_date = o.start_date;
-            f.end_date = o.end_date;
-        });
+        let out = source;
+        out = replaceInSection(out, 'CalendarData.months = [', 'CalendarData.festivals = [', monthEntries, 'mes');
+        out = replaceInSection(out, 'CalendarData.festivals = [', 'CalendarData.astronomical_events = [', festivalEntries, 'festividad');
+
+        // Inicio y fin del año: solo si se corrigió el primer o el último mes del archivo
+        const monthIds = [...out.slice(out.indexOf('CalendarData.months = ['), out.indexOf('CalendarData.festivals = ['))
+            .matchAll(/\n\s*id:\s*(\d+),/g)].map(x => x[1]);
+        const first = overrides.months[monthIds[0]];
+        const last = overrides.months[monthIds[monthIds.length - 1]];
+        if (first) out = out.replace(/(CalendarData\.year = \{[\s\S]*?start_date:\s*)"[^"]*"/, (x, p) => p + JSON.stringify(first.start_date));
+        if (last) out = out.replace(/(CalendarData\.year = \{[\s\S]*?end_date:\s*)"[^"]*"/, (x, p) => p + JSON.stringify(last.end_date));
+
+        // Mantener correcto el comentario del día de la semana en los meses
+        out = out.replace(/(start_weekday:\s*(\d),?\s*\/\/\s*)\d=\S+/g, (x, pre, d) => `${pre}${d}=${WEEKDAYS[Number(d)]}`);
+        return { text: out, skipped };
     }
 
     function onDownloadDataFile() {
-        const { problems } = refreshRows();
+        const { form, problems } = refreshRows();
         if (problems.length) return;
         // Usa lo que está en pantalla aunque no se haya pulsado Guardar
-        const form = readForm();
-        const snapshot = JSON.stringify({ year: CalendarData.year, months: CalendarData.months, festivals: CalendarData.festivals });
-        // Partir de las fechas originales del archivo y aplicar lo que hay en pantalla
-        restoreOriginalDates();
-        applyOverrides({ months: form.months, festivals: form.festivals });
+        const overrides = { months: form.months, festivals: form.festivals };
         fetch('js/calendar-data.js', { cache: 'no-store' })
             .then(r => {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 return r.text();
             })
-            .then(text => download('calendar-data.js', buildUpdatedDataFile(text), 'text/javascript'))
+            .then(text => {
+                const result = buildUpdatedDataFile(text, overrides);
+                download('calendar-data.js', result.text, 'text/javascript');
+                document.getElementById('dateEditorWarnings').innerHTML = result.skipped.length
+                    ? `<div class="alert alert-warning small py-2">Estos cambios no están en los datos base y no se incluyeron en el archivo: ${escapeHTML(result.skipped.join(', '))}.</div>`
+                    : '';
+            })
             .catch(err => {
                 console.error('[Editor de fechas]', err);
                 document.getElementById('dateEditorWarnings').innerHTML =
                     '<div class="alert alert-danger small py-2">No se pudo leer js/calendar-data.js (¿la página se abrió como archivo local?). ' +
                     'Usa "Exportar cambios (JSON)" o abre la página desde el sitio publicado.</div>';
-            })
-            .finally(() => {
-                // Volver al estado guardado; lo que se ve en pantalla no cambia hasta Guardar
-                const snap = JSON.parse(snapshot);
-                Object.assign(CalendarData.year, snap.year);
-                CalendarData.months.forEach((m, i) => Object.assign(m, snap.months[i]));
-                CalendarData.festivals.forEach((f, i) => Object.assign(f, snap.festivals[i]));
             });
     }
 })();
