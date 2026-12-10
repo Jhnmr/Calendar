@@ -153,6 +153,31 @@
     };
 
     /**
+     * Fechas de las festividades a partir del inicio de Aviv (mes 1) y de Tishri (mes 7).
+     * La usa también el editor de fechas cuando se corrige el inicio de un mes.
+     */
+    BiblicalEngine.festivalsFromMonthStarts = function (a1, t1) {
+        const ulbStart = addDays(a1, 14);              // 15 Aviv
+        const ulbEnd = addDays(a1, 20);                // 21 Aviv
+        // Primicias: el domingo (día siguiente al sábado semanal) dentro de Panes
+        // sin Levadura. Si el 15 de Aviv ya es domingo, es ese mismo día (igual que
+        // js/biblical-validator.js), así siempre cae dentro de la fiesta.
+        let firstfruits = ulbStart;
+        while (weekday(firstfruits) !== 0) firstfruits = addDays(firstfruits, 1);
+        const shavuot = addDays(firstfruits, 49);
+        return {
+            1: { start_date: addDays(a1, 12), end_date: null },          // Pascua: atardecer del 13 → 14 Aviv
+            2: { start_date: ulbStart, end_date: ulbEnd },
+            3: { start_date: firstfruits, end_date: null },
+            4: { start_date: shavuot, end_date: null },
+            5: { start_date: t1, end_date: null },
+            6: { start_date: addDays(t1, 9), end_date: null },
+            7: { start_date: addDays(t1, 14), end_date: addDays(t1, 20) },
+            8: { start_date: addDays(t1, 21), end_date: null }
+        };
+    };
+
+    /**
      * Calcula el año bíblico que comienza en la primavera del año gregoriano dado.
      * @param {number} gregorianYear - Año gregoriano en que cae Aviv 1
      * @param {Object} loc - { latitude, longitude, elevation, timeZone }
@@ -185,27 +210,12 @@
             });
         }
 
+        const festivals = BiblicalEngine.festivalsFromMonthStarts(months[0].start_date, months[6].start_date);
         const a1 = months[0].start_date;
-        const t1 = months[6].start_date;
-        const ulbStart = addDays(a1, 14);              // 15 Aviv
-        const ulbEnd = addDays(a1, 20);                // 21 Aviv
-        // Primicias: el domingo (día siguiente al sábado semanal) dentro de Panes
-        // sin Levadura. Si el 15 de Aviv ya es domingo, es ese mismo día (igual que
-        // js/biblical-validator.js), así siempre cae dentro de la fiesta.
-        let firstfruits = ulbStart;
-        while (weekday(firstfruits) !== 0) firstfruits = addDays(firstfruits, 1);
-        const shavuot = addDays(firstfruits, 49);
-
-        const festivals = {
-            1: { start_date: addDays(a1, 12), end_date: null },          // Pascua: atardecer del 13 → 14 Aviv
-            2: { start_date: ulbStart, end_date: ulbEnd },
-            3: { start_date: firstfruits, end_date: null },
-            4: { start_date: shavuot, end_date: null },
-            5: { start_date: t1, end_date: null },
-            6: { start_date: addDays(t1, 9), end_date: null },
-            7: { start_date: addDays(t1, 14), end_date: addDays(t1, 20) },
-            8: { start_date: addDays(t1, 21), end_date: null }
-        };
+        const firstfruits = festivals[3].start_date;
+        const shavuot = festivals[4].start_date;
+        const ulbStart = festivals[2].start_date;
+        const ulbEnd = festivals[2].end_date;
 
         const seasonsThis = equinoxes(gregorianYear, loc);
         const seasonsNext = equinoxes(gregorianYear + 1, loc);
