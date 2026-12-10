@@ -532,8 +532,6 @@ CalendarData.translations = {
         current_day: "Día Actual",
         new_moon_day: "Día de Luna Nueva",
         festival_day: "Día de Festividad",
-        important_festival: "Festividad Importante",
-        personal_event: "Evento Personal",
         required_fields: "Los campos Título y Fecha son obligatorios",
         no_file_selected: "No se ha seleccionado ningún archivo",
         import_error: "Error al importar eventos",
@@ -549,8 +547,6 @@ CalendarData.translations = {
         legend_current_day: "Día actual",
         legend_new_moon: "Luna nueva",
         legend_festival: "Festividad",
-        legend_important_festival: "Festividad importante",
-        legend_personal_event: "Evento personal",
 
         // Vista Acerca de
         about_title: "Acerca del Calendario de יהוה",
@@ -652,8 +648,6 @@ CalendarData.translations = {
         current_day: "Current Day",
         new_moon_day: "New Moon Day",
         festival_day: "Festival Day",
-        important_festival: "Important Festival",
-        personal_event: "Personal Event",
         required_fields: "Title and Date fields are required",
         no_file_selected: "No file selected",
         import_error: "Error importing events",
@@ -678,8 +672,6 @@ CalendarData.translations = {
         legend_current_day: "Current day",
         legend_new_moon: "New moon",
         legend_festival: "Festival",
-        legend_important_festival: "Important festival",
-        legend_personal_event: "Personal event",
 
         // About view
         about_title: "About יהוה's Calendar",
@@ -781,8 +773,6 @@ CalendarData.translations = {
         current_day: "Kasalukuyang Araw",
         new_moon_day: "Araw ng Bagong Buwan",
         festival_day: "Araw ng Kapistahan",
-        important_festival: "Mahalagang Kapistahan",
-        personal_event: "Personal na Kaganapan",
         required_fields: "Ang mga patlang na Pamagat at Petsa ay kinakailangan",
         no_file_selected: "Walang napiling file",
         import_error: "Error sa pag-import ng mga kaganapan",
@@ -807,8 +797,6 @@ CalendarData.translations = {
         legend_current_day: "Kasalukuyang araw",
         legend_new_moon: "Bagong buwan",
         legend_festival: "Kapistahan",
-        legend_important_festival: "Mahalagang kapistahan",
-        legend_personal_event: "Personal na kaganapan",
 
         // Tungkol sa view
         about_title: "Tungkol sa Kalendaryo ng יהוה",
@@ -910,8 +898,6 @@ CalendarData.translations = {
         current_day: "היום הנוכחי",
         new_moon_day: "יום ירח חדש",
         festival_day: "יום חג",
-        important_festival: "חג חשוב",
-        personal_event: "אירוע אישי",
         required_fields: "שדות הכותרת והתאריך הם חובה",
         no_file_selected: "לא נבחר קובץ",
         import_error: "שגיאה בייבוא אירועים",
@@ -936,8 +922,6 @@ CalendarData.translations = {
         legend_current_day: "יום נוכחי",
         legend_new_moon: "ירח חדש",
         legend_festival: "חג",
-        legend_important_festival: "חג חשוב",
-        legend_personal_event: "אירוע אישי",
 
         // תצוגת אודות
         about_title: "אודות לוח אלוהים",
