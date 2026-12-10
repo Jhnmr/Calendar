@@ -68,6 +68,22 @@ MoonPhases.phaseClasses = [
  * @returns {Object} - Objeto con la información de la fase lunar
  */
 MoonPhases.calculatePhase = function(date) {
+    // Cálculo astronómico preciso si está disponible Astronomy Engine
+    if (typeof Astronomy !== 'undefined') {
+        const noon = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12);
+        const angle = Astronomy.MoonPhase(noon); // 0 = nueva, 180 = llena
+        const phaseIndex = Math.round(angle / 45) % 8;
+        const illumination = Math.round(Astronomy.Illumination(Astronomy.Body.Moon, noon).phase_fraction * 100);
+        const next = Astronomy.SearchMoonPhase(0, noon, 40);
+        const nextNewMoonDate = next ? next.date : noon;
+        return {
+            phaseIndex: phaseIndex,
+            illumination: illumination,
+            daysToNewMoon: Math.round((nextNewMoonDate - noon) / 86400000),
+            nextNewMoonDate: nextNewMoonDate
+        };
+    }
+
     // Normalizar la fecha a UTC
     const year = date.getUTCFullYear();
     const month = date.getUTCMonth() + 1;
@@ -268,7 +284,7 @@ MoonPhases.updateCurrentPhase = function(lang = 'es') {
  * @returns {Object} - Objeto con la información de la fase lunar
  */
 MoonPhases.getPhaseForDate = function(dateStr, lang = 'es') {
-    const date = new Date(dateStr);
+    const date = CalendarData.utils.parseDate(dateStr);
     const phase = MoonPhases.calculatePhase(date);
     
     return {

@@ -25,14 +25,14 @@ function setupAddEventButtons() {
             const currentMonth = CalendarData.months.find(month => month.id === currentMonthId);
             if (currentMonth) {
                 const today = new Date();
-                const startDate = new Date(currentMonth.start_date);
-                const endDate = new Date(currentMonth.end_date);
+                const startDate = CalendarData.utils.parseDate(currentMonth.start_date);
+                const endDate = CalendarData.utils.parseDate(currentMonth.end_date);
                 
                 // Si el día actual está dentro del mes, usar esa fecha
                 // Si no, usar el primer día del mes
                 let eventDate;
-                if (today >= startDate && today <= endDate) {
-                    eventDate = today.toISOString().substring(0, 10);
+                if (CalendarData.utils.inRange(today, startDate, endDate)) {
+                    eventDate = CalendarData.utils.toISO(today);
                 } else {
                     eventDate = currentMonth.start_date;
                 }
